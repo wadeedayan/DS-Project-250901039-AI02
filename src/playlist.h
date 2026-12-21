@@ -1,7 +1,12 @@
 // playlist.h
-// Yeh ek "interface" hai. Teeno data structures (Array, Linked List,
-// Hash+BST) isi ke rules follow karte hain, taake benchmark mein
-// SAME operations teeno par chal sakein (fair comparison).
+// This is an "interface" (a list of rules). All three data structures
+// (Dynamic Array, Doubly Linked List, Hash Table + BST) follow these rules,
+// so the benchmark can run exactly the same operations on each of them.
+// This keeps the comparison fair.
+//
+// Note: the Song pointers returned by next(), prev() and searchByTitle() are only
+// valid until the playlist is changed again (add, remove or shuffle). Use them
+// immediately and do not store them.
 #pragma once
 #include <string>
 #include "song.h"
@@ -10,27 +15,27 @@ class Playlist {
 public:
     virtual ~Playlist() {}
 
-    // Playlist ke end mein naya gaana add karo
+    // Add a new song at the end of the playlist
     virtual void add(const Song& s) = 0;
 
-    // ID se gaana delete karo. Mil gaya to true, warna false
+    // Delete a song by its ID. Returns true if the song was found and removed.
     virtual bool removeById(int id) = 0;
 
-    // Agla gaana (playlist order mein). Khali playlist ho to nullptr
+    // Move to the next song (in playlist order). Returns nullptr if the playlist is empty.
     virtual const Song* next() = 0;
 
-    // Pichla gaana. Khali playlist ho to nullptr
+    // Move to the previous song. Returns nullptr if the playlist is empty.
     virtual const Song* prev() = 0;
 
-    // Title se dhoondo. Na mile to nullptr
+    // Find a song by its exact title. Returns nullptr if not found.
     virtual const Song* searchByTitle(const std::string& title) const = 0;
 
-    // Playlist ko random order mein karo (Fisher-Yates)
+    // Put the playlist in random order (Fisher-Yates shuffle)
     virtual void shuffle(unsigned seed) = 0;
 
-    // Kitne gaane hain
+    // Number of songs in the playlist
     virtual int size() const = 0;
 
-    // Structure ka naam (CSV/report ke liye)
+    // Name of the structure (used in CSV files and reports)
     virtual std::string name() const = 0;
 };

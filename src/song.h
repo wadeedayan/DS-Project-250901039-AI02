@@ -1,13 +1,13 @@
 // song.h
-// Ek gaane (song) ka record. Teeno data structures yahi Song store karte hain.
+// One song record. All three data structures store this same Song struct.
 #pragma once
 #include <string>
 
 struct Song {
     int id = 0;            // unique song ID
-    std::string title;     // gaane ka naam
-    std::string artist;    // artist ka naam
-    std::string album;     // album ka naam
-    std::string genre;     // Pop, Rock, etc.
-    int duration = 0;      // seconds mein
+    std::string title;     // song title
+    std::string artist;    // artist name
+    std::string album;     // album name
+    std::string genre;     // Ghazal, Qawwali, Bollywood, etc.
+    int duration = 0;      // length in seconds
 };

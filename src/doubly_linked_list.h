@@ -1,12 +1,13 @@
 // doubly_linked_list.h
 // DATA STRUCTURE 2 (Intermediate): Doubly Linked List
-// Har gaana ek "node" hai jis ke paas pichle (prev) aur agle (next) node
-// ka pointer hota hai. Beech mein insert/delete ke liye shifting nahi
-// karni padti, sirf pointers badalte hain.
+// Every song is a "node". Each node keeps a pointer to the previous node (prev)
+// and the next node (next). To insert or delete in the middle we do not need
+// to shift anything, we only change pointers.
 #pragma once
 #include <random>
-#include <vector>
+#include <utility>
 #include "playlist.h"
+#include "random_util.h"
 
 class DoublyLinkedList : public Playlist {
 private:
@@ -17,9 +18,9 @@ private:
         Node(const Song& s) : song(s), prev(nullptr), next(nullptr) {}
     };
 
-    Node* head;     // pehla node
-    Node* tail;     // aakhri node
-    Node* cursor;   // abhi play hone wala node
+    Node* head;     // first node
+    Node* tail;     // last node
+    Node* cursor;   // node that is playing now (nullptr = none yet)
     int count;
 
 public:
@@ -28,7 +29,7 @@ public:
     DoublyLinkedList(const DoublyLinkedList&) = delete;
     DoublyLinkedList& operator=(const DoublyLinkedList&) = delete;
 
-    // Saare nodes delete karo (memory leak se bachne ke liye)
+    // Delete every node (avoids a memory leak)
     ~DoublyLinkedList() {
         Node* cur = head;
         while (cur != nullptr) {
@@ -38,10 +39,10 @@ public:
         }
     }
 
-    // O(1): tail pointer ki wajah se seedha end mein jodo
+    // O(1): the tail pointer lets us attach the new node directly at the end
     void add(const Song& s) override {
         Node* n = new Node(s);
-        if (tail == nullptr) {       // list khali thi
+        if (tail == nullptr) {       // the list was empty
             head = tail = n;
         } else {
             tail->next = n;
@@ -51,7 +52,7 @@ public:
         count++;
     }
 
-    // O(n) dhoondne ke liye, phir O(1) mein pointers badal kar delete
+    // O(n) to find the node, then O(1) to unlink it by changing pointers
     bool removeById(int id) override {
         Node* cur = head;
         while (cur != nullptr && cur->song.id != id) {
@@ -59,22 +60,22 @@ public:
         }
         if (cur == nullptr) return false;
 
-        // Agar yahi gaana play ho raha tha to cursor pichle node par le jao
+        // If this song is playing, move the cursor back to the previous node
         if (cursor == cur) cursor = cur->prev;
 
-        // Aas paas ke nodes ko aapas mein jodo
+        // Connect the neighbours to each other
         if (cur->prev != nullptr) cur->prev->next = cur->next;
-        else head = cur->next;                 // pehla node delete hua
+        else head = cur->next;                 // the first node was removed
 
         if (cur->next != nullptr) cur->next->prev = cur->prev;
-        else tail = cur->prev;                 // aakhri node delete hua
+        else tail = cur->prev;                 // the last node was removed
 
         delete cur;
         count--;
         return true;
     }
 
-    // O(1): next pointer follow karo. End par pohanche to head par wapas
+    // O(1): follow the next pointer. After the last node, go back to the head.
     const Song* next() override {
         if (head == nullptr) return nullptr;
         if (cursor == nullptr || cursor->next == nullptr) cursor = head;
@@ -82,7 +83,7 @@ public:
         return &cursor->song;
     }
 
-    // O(1): prev pointer follow karo. Shuru par ho to tail par chale jao
+    // O(1): follow the prev pointer. Before the first node, go to the tail.
     const Song* prev() override {
         if (head == nullptr) return nullptr;
         if (cursor == nullptr || cursor->prev == nullptr) cursor = tail;
@@ -90,7 +91,7 @@ public:
         return &cursor->song;
     }
 
-    // O(n): shuru se aakhir tak check karo
+    // O(n): walk from the head to the tail and compare titles
     const Song* searchByTitle(const std::string& title) const override {
         Node* cur = head;
         while (cur != nullptr) {
@@ -100,30 +101,32 @@ public:
         return nullptr;
     }
 
-    // O(n): node pointers ka array banao, shuffle karo, phir dobara link karo
+    // O(n): copy the node pointers into an array, shuffle the array,
+    // then link the nodes again in the new order
     void shuffle(unsigned seed) override {
         if (count < 2) return;
 
-        std::vector<Node*> nodes;
-        nodes.reserve(count);
+        Node** nodes = new Node*[count];   // plain array of node pointers
+        int k = 0;
         for (Node* cur = head; cur != nullptr; cur = cur->next) {
-            nodes.push_back(cur);
+            nodes[k++] = cur;
         }
 
         std::mt19937 rng(seed);
         for (int i = count - 1; i > 0; i--) {
-            int j = (int)(rng() % (i + 1));
+            int j = randomBelow(rng, i + 1);
             std::swap(nodes[i], nodes[j]);
         }
 
-        // Naye order ke hisaab se pointers dobara set karo
+        // Set the prev/next pointers again according to the new order
         for (int i = 0; i < count; i++) {
             nodes[i]->prev = (i == 0) ? nullptr : nodes[i - 1];
             nodes[i]->next = (i == count - 1) ? nullptr : nodes[i + 1];
         }
         head = nodes[0];
         tail = nodes[count - 1];
-        cursor = nullptr;   // shuffle ke baad shuru se
+        cursor = nullptr;   // after a shuffle, start again from the beginning
+        delete[] nodes;
     }
 
     int size() const override { return count; }

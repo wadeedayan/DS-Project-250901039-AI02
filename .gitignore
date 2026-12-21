@@ -1,12 +1,12 @@
-# Compiled files (binaries git mein nahi jaate)
+# Compiled programs
 *.exe
 *.o
 *.out
-build/
 
-# VS Code settings
-.vscode/
-
-# Bade datasets (generator script se dobara ban jate hain)
-data/*.csv
+# Large generated dataset (recreate it with generate_songs.exe)
+data/songs_*.csv
 !data/sample_songs.csv
+
+# Editor files
+.vscode/
+.idea/
