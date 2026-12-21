@@ -1,11 +1,13 @@
 // generate_songs.cpp
 // Synthetic (nakli) songs ka dataset banata hai.
 // Chalane ka tareeqa:
-//   g++ -O2 -std=c++17 data_scripts/generate_songs.cpp -o generate_songs
+//   g++ -O2 -std=c++11 data_scripts/generate_songs.cpp -o generate_songs
 //   ./generate_songs 100000 data/songs_100k.csv
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <string>
 #include <vector>
 using namespace std;
@@ -13,7 +15,7 @@ using namespace std;
 int main(int argc, char* argv[]) {
     int n = 100000;                          // default: 1 lakh songs
     string out = "data/songs_100k.csv";
-    if (argc > 1) n = stoi(argv[1]);
+    if (argc > 1) n = atoi(argv[1]);
     if (argc > 2) out = argv[2];
 
     vector<string> genres = {"Pop", "Rock", "HipHop", "Jazz", "Classical",
@@ -39,7 +41,7 @@ int main(int argc, char* argv[]) {
         for (int w = 0; w < numWords; w++) {
             title += words[rng() % words.size()] + " ";
         }
-        title += to_string(i);
+        { ostringstream num; num << i; title += num.str(); }   // number ko text banao
 
         f << i << ',' << title << ',' << "Artist_" << rng() % 2000 << ','
           << "Album_" << rng() % 5000 << ',' << genres[rng() % genres.size()]

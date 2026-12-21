@@ -2,6 +2,7 @@
 // CSV file se songs padhta hai.
 // Format: id,title,artist,album,genre,duration
 #pragma once
+#include <cstdlib>
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -31,8 +32,8 @@ inline std::vector<Song> loadSongs(const std::string& path, int maxRows = 0) {
         std::getline(ss, s.genre, ',');
         std::getline(ss, durStr, ',');
 
-        s.id = std::stoi(idStr);
-        s.duration = std::stoi(durStr);
+        s.id = std::atoi(idStr.c_str());   // atoi: purane compilers par bhi chalta hai
+        s.duration = std::atoi(durStr.c_str());
         songs.push_back(s);
     }
     return songs;
