@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" font-family="Arial, sans-serif">
+<rect width="720" height="460" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold">1000 title searches</text>
+<line x1="84" y1="50" x2="108" y2="50" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="96" cy="50" r="5" fill="#1f77b4"/>
+<text x="116" y="55" font-size="13">Dynamic Array</text>
+<line x1="221.5" y1="50" x2="245.5" y2="50" stroke="#d62728" stroke-width="2.5"/>
+<rect x="229" y="45.5" width="9" height="9" fill="#d62728"/>
+<text x="253.5" y="55" font-size="13">Doubly Linked List</text>
+<line x1="396.5" y1="50" x2="420.5" y2="50" stroke="#2ca02c" stroke-width="2.5"/>
+<polygon points="408.5,44 403,54.5 414,54.5" fill="#2ca02c"/>
+<text x="428.5" y="55" font-size="13">Hash Table + BST</text>
+<line x1="556.5" y1="50" x2="580.5" y2="50" stroke="#7f7f7f" stroke-width="2.5" stroke-dasharray="5,3"/>
+<polygon points="568.5,44 563,54.5 574,54.5" fill="#7f7f7f"/>
+<text x="588.5" y="55" font-size="13">STL Reference</text>
+<line x1="90" y1="390" x2="695" y2="390" stroke="#dddddd"/>
+<text x="82" y="394" text-anchor="end" font-size="12">1</text>
+<line x1="90" y1="310" x2="695" y2="310" stroke="#dddddd"/>
+<text x="82" y="314" text-anchor="end" font-size="12">10</text>
+<line x1="90" y1="230" x2="695" y2="230" stroke="#dddddd"/>
+<text x="82" y="234" text-anchor="end" font-size="12">100</text>
+<line x1="90" y1="150" x2="695" y2="150" stroke="#dddddd"/>
+<text x="82" y="154" text-anchor="end" font-size="12">1000</text>
+<line x1="90" y1="70" x2="695" y2="70" stroke="#dddddd"/>
+<text x="82" y="74" text-anchor="end" font-size="12">10000</text>
+<line x1="112.407" y1="70" x2="112.407" y2="390" stroke="#eeeeee"/>
+<text x="112.407" y="410" text-anchor="middle" font-size="12">10k</text>
+<line x1="205.772" y1="70" x2="205.772" y2="390" stroke="#eeeeee"/>
+<text x="205.772" y="410" text-anchor="middle" font-size="12">25k</text>
+<line x1="361.379" y1="70" x2="361.379" y2="390" stroke="#eeeeee"/>
+<text x="361.379" y="410" text-anchor="middle" font-size="12">50k</text>
+<line x1="672.593" y1="70" x2="672.593" y2="390" stroke="#eeeeee"/>
+<text x="672.593" y="410" text-anchor="middle" font-size="12">100k</text>
+<line x1="90" y1="70" x2="90" y2="390" stroke="black"/>
+<line x1="90" y1="390" x2="695" y2="390" stroke="black"/>
+<text x="392.5" y="438" text-anchor="middle" font-size="13">N (number of songs)</text>
+<text transform="rotate(-90 22 230)" x="22" y="230" text-anchor="middle" font-size="13">Time in ms (log scale)</text>
+<polyline points="112.407,275.751 205.772,243.881 361.379,210.461 672.593,186.684 " fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="112.407" cy="275.751" r="5" fill="#1f77b4"/>
+<circle cx="205.772" cy="243.881" r="5" fill="#1f77b4"/>
+<circle cx="361.379" cy="210.461" r="5" fill="#1f77b4"/>
+<circle cx="672.593" cy="186.684" r="5" fill="#1f77b4"/>
+<polyline points="112.407,236.421 205.772,201.548 361.379,178.532 672.593,135.392 " fill="none" stroke="#d62728" stroke-width="2.5"/>
+<rect x="107.907" y="231.921" width="9" height="9" fill="#d62728"/>
+<rect x="201.272" y="197.048" width="9" height="9" fill="#d62728"/>
+<rect x="356.879" y="174.032" width="9" height="9" fill="#d62728"/>
+<rect x="668.093" y="130.892" width="9" height="9" fill="#d62728"/>
+<polyline points="112.407,375.533 205.772,362.416 361.379,357.531 672.593,346.995 " fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<polygon points="112.407,369.533 106.907,380.033 117.907,380.033" fill="#2ca02c"/>
+<polygon points="205.772,356.416 200.272,366.916 211.272,366.916" fill="#2ca02c"/>
+<polygon points="361.379,351.531 355.879,362.031 366.879,362.031" fill="#2ca02c"/>
+<polygon points="672.593,340.995 667.093,351.495 678.093,351.495" fill="#2ca02c"/>
+<polyline points="112.407,359.334 205.772,361.804 361.379,365.37 672.593,358.331 " fill="none" stroke="#7f7f7f" stroke-width="2.5" stroke-dasharray="7,4"/>
+<polygon points="112.407,353.334 106.907,363.834 117.907,363.834" fill="#7f7f7f"/>
+<polygon points="205.772,355.804 200.272,366.304 211.272,366.304" fill="#7f7f7f"/>
+<polygon points="361.379,359.37 355.879,369.87 366.879,369.87" fill="#7f7f7f"/>
+<polygon points="672.593,352.331 667.093,362.831 678.093,362.831" fill="#7f7f7f"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" font-family="Arial, sans-serif">
+<rect width="720" height="460" fill="white"/>
+<text x="360" y="28" text-anchor="middle" font-size="17" font-weight="bold">BST build time: random vs sorted insertion</text>
+<line x1="84" y1="50" x2="108" y2="50" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="96" cy="50" r="5" fill="#2ca02c"/>
+<text x="116" y="55" font-size="13">random insertion order</text>
+<line x1="289" y1="50" x2="313" y2="50" stroke="#d62728" stroke-width="2.5"/>
+<rect x="296.5" y="45.5" width="9" height="9" fill="#d62728"/>
+<text x="321" y="55" font-size="13">sorted insertion order</text>
+<line x1="90" y1="390" x2="695" y2="390" stroke="#dddddd"/>
+<text x="82" y="394" text-anchor="end" font-size="12">1</text>
+<line x1="90" y1="310" x2="695" y2="310" stroke="#dddddd"/>
+<text x="82" y="314" text-anchor="end" font-size="12">10</text>
+<line x1="90" y1="230" x2="695" y2="230" stroke="#dddddd"/>
+<text x="82" y="234" text-anchor="end" font-size="12">100</text>
+<line x1="90" y1="150" x2="695" y2="150" stroke="#dddddd"/>
+<text x="82" y="154" text-anchor="end" font-size="12">1000</text>
+<line x1="90" y1="70" x2="695" y2="70" stroke="#dddddd"/>
+<text x="82" y="74" text-anchor="end" font-size="12">10000</text>
+<line x1="112.407" y1="70" x2="112.407" y2="390" stroke="#eeeeee"/>
+<text x="112.407" y="410" text-anchor="middle" font-size="12">2k</text>
+<line x1="205.772" y1="70" x2="205.772" y2="390" stroke="#eeeeee"/>
+<text x="205.772" y="410" text-anchor="middle" font-size="12">5k</text>
+<line x1="361.379" y1="70" x2="361.379" y2="390" stroke="#eeeeee"/>
+<text x="361.379" y="410" text-anchor="middle" font-size="12">10k</text>
+<line x1="672.593" y1="70" x2="672.593" y2="390" stroke="#eeeeee"/>
+<text x="672.593" y="410" text-anchor="middle" font-size="12">20k</text>
+<line x1="90" y1="70" x2="90" y2="390" stroke="black"/>
+<line x1="90" y1="390" x2="695" y2="390" stroke="black"/>
+<text x="392.5" y="438" text-anchor="middle" font-size="13">N (number of songs)</text>
+<text transform="rotate(-90 22 230)" x="22" y="230" text-anchor="middle" font-size="13">Time in ms (log scale)</text>
+<polyline points="112.407,320.533 205.772,303.143 361.379,291.785 672.593,261.975 " fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="112.407" cy="320.533" r="5" fill="#2ca02c"/>
+<circle cx="205.772" cy="303.143" r="5" fill="#2ca02c"/>
+<circle cx="361.379" cy="291.785" r="5" fill="#2ca02c"/>
+<circle cx="672.593" cy="261.975" r="5" fill="#2ca02c"/>
+<polyline points="112.407,257.378 205.772,204.991 361.379,166.057 672.593,108.945 " fill="none" stroke="#d62728" stroke-width="2.5"/>
+<rect x="107.907" y="252.878" width="9" height="9" fill="#d62728"/>
+<rect x="201.272" y="200.491" width="9" height="9" fill="#d62728"/>
+<rect x="356.879" y="161.557" width="9" height="9" fill="#d62728"/>
+<rect x="668.093" y="104.445" width="9" height="9" fill="#d62728"/>
+</svg>

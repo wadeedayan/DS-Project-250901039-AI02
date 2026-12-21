@@ -329,7 +329,10 @@ int main(int argc, char* argv[]) {
     if (argc > 3) reps = atoi(argv[3]);
     if (reps < 1) reps = 1;
 
-    cout << "Loading dataset: " << dataset << "\n";
+#ifdef NO_MEMTRACK
+    cout << "NOTE: memory is measured by the operating system (less exact than the default tracker).\n";
+#endif
+    cout << "Loading dataset: " << dataset << endl;
     vector<Song> songs = loadSongs(dataset);
     if (songs.empty()) {
         cerr << "Dataset not found or empty. Please run generate_songs.exe first.\n";
