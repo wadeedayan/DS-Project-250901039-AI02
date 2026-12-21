@@ -1,6 +1,8 @@
 // csv_loader.h
 // Reads songs from a CSV file.
 // File format: id,title,artist,album,genre,duration
+// Blank lines and broken rows (missing id or duration) are skipped. Windows line
+// endings (\r\n) are handled too.
 #pragma once
 #include <cstdlib>
 #include <fstream>
@@ -20,6 +22,7 @@ inline std::vector<Song> loadSongs(const std::string& path, int maxRows = 0) {
 
     while (std::getline(file, line)) {
         if (maxRows > 0 && (int)songs.size() >= maxRows) break;
+        if (!line.empty() && line[line.size() - 1] == '\r') line.erase(line.size() - 1);   // Windows line ending
         if (line.empty()) continue;
 
         std::stringstream ss(line);
@@ -31,6 +34,8 @@ inline std::vector<Song> loadSongs(const std::string& path, int maxRows = 0) {
         std::getline(ss, s.album, ',');
         std::getline(ss, s.genre, ',');
         std::getline(ss, durStr, ',');
+
+        if (idStr.empty() || durStr.empty()) continue;   // broken row: skip it
 
         s.id = std::atoi(idStr.c_str());   // atoi also works on old compilers
         s.duration = std::atoi(durStr.c_str());
