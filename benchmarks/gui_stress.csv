@@ -1,0 +1,5 @@
+n,structure,operations,total_ms,peak_extra_mb,memory_after_load_mb,answers_match
+100000,Dynamic Array,10000,6487.4,0.029357,20.4474,yes
+100000,Linked List,10000,26203.7,0.427362,17.5498,yes
+100000,Hash + BST,10000,1790.11,0.450045,20.8386,yes
+100000,STL Reference,10000,3345.58,0.468899,27.4876,yes

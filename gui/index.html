@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playlist Engine</title>
+<style>
+:root{--bg:#121022;--card:#1c1933;--line:#332e55;--ink:#f1eefc;--dim:#a49fc4;--hot:#ff5d8f;--cool:#4fd8c4}
+*{box-sizing:border-box}body{margin:0;font:15px "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1080px;margin:auto;padding:24px;display:grid;gap:16px;grid-template-columns:1.3fr 1fr}
+header{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}h1{margin:0;font-size:22px}h2{font-size:15px;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+button{cursor:pointer}button:hover{border-color:var(--cool)}.main{background:var(--hot);border-color:var(--hot);color:#1b0611;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row input{flex:1}
+.now{display:flex;gap:18px;align-items:center}.disc{width:96px;height:96px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 18%,#000 19% 22%,#2a2547 23% 40%,#000 41% 43%,#2a2547 44%)}
+#title{font-size:21px;font-weight:600}.dim{color:var(--dim)}
+.bar{display:grid;grid-template-columns:130px 1fr 90px;gap:8px;align-items:center;margin:8px 0}.bar i{display:block;height:10px;border-radius:5px;background:var(--cool);min-width:2px}.bar b{text-align:right;font-weight:500}
+ul{list-style:none;padding:0;margin:8px 0 0;max-height:260px;overflow:auto}li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+#msg{color:var(--cool);min-height:20px}@media(max-width:760px){main{grid-template-columns:1fr;padding:12px}}
+</style>
+<main>
+<header><div><h1>Playlist &amp; Shuffle Engine</h1><span class="dim" id="stats">Connecting…</span></div>
+<div><select id="n"><option value="10000">10,000 songs</option><option value="25000">25,000 songs</option><option value="50000">50,000 songs</option><option value="100000" selected>100,000 songs</option></select> <button onclick="go('load',{n:val('n')})">Load</button></div></header>
+<section><div class="now"><div class="disc"></div><div><div id="title">Press Next to play</div><div class="dim" id="meta"></div></div></div>
+<div class="row"><button onclick="go('prev')">Previous</button><button class="main" onclick="go('next')">Next</button><button onclick="go('shuffle',{seed:Date.now()%100000})">Shuffle</button><button onclick="cur&&go('remove',{id:cur})">Remove this song</button><button onclick="go('undo')" id="undo">Undo remove</button></div>
+<div id="msg" role="status"></div></section>
+<section><h2 id="what">Speed of last action</h2><div id="time" class="dim">Do any action to compare the four structures.</div></section>
+<section><h2>Find a song</h2><div class="row"><input id="q" placeholder="Type a title or its first letters" aria-label="Song title"><button class="main" onclick="go('prefix',{title:val('q')})">Search prefix</button><button onclick="go('search',{title:val('q')})">Exact title</button></div><ul id="list"></ul></section>
+<section><h2>Memory after load</h2><div id="mem"></div><h2 style="margin-top:18px">Recently played</h2><ul id="hist"></ul></section>
+<section style="grid-column:1/-1"><h2>Add a song</h2><div class="row"><input id="t" placeholder="Title"><input id="a" placeholder="Artist"><input id="g" placeholder="Genre"><input id="d" type="number" placeholder="Seconds"><button class="main" onclick="go('add',{title:val('t'),artist:val('a'),genre:val('g'),duration:val('d')})">Add song</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),val=id=>$(id).value,NAMES=['Dynamic Array','Linked List','Hash + BST','STL Reference'];let cur=0;
+function el(tag,text){const e=document.createElement(tag);e.textContent=text??'';return e}
+function bars(box,v,unit){const max=Math.max(...v)||1;box.replaceChildren(...v.map((x,i)=>{const d=el('div');d.className='bar';const w=el('span'),f=el('i');f.style.width=x/max*100+'%';w.append(f);d.append(el('span',NAMES[i]),w,el('b',x.toFixed(2)+' '+unit));return d}))}
+function item(s){const li=el('li'),b=el('button','Remove');b.onclick=async()=>{await go('remove',{id:s.id});li.remove()};li.append(el('span',`${s.title} by ${s.artist} (#${s.id})`),b);return li}
+function show(s){cur=s?s.id:0;$('title').textContent=s?s.title:'Press Next to play';$('meta').textContent=s?`${s.artist}, ${s.genre}, ${Math.floor(s.duration/60)}:${String(s.duration%60).padStart(2,'0')}, ID ${s.id}`:''}
+async function go(cmd,args={}){
+ $('msg').textContent='Working…';
+ try{const r=await(await fetch('/api?'+new URLSearchParams({cmd,...args}))).json();
+  if(r.error){$('msg').textContent=r.error;return}
+  $('msg').textContent=r.msg;
+  $('stats').textContent=`${r.size.toLocaleString()} songs, BST height ${r.height}, longest hash chain ${r.chain}`;
+  $('undo').textContent=`Undo remove (${r.undo})`;bars($('mem'),r.mem,'MB');
+  if(cmd==='next'||cmd==='prev'){show(r.song);if(r.song){$('hist').prepend(el('li',r.song.title));while($('hist').children.length>8)$('hist').lastChild.remove()}}
+  if(cmd==='load'||cmd==='shuffle'||(cmd==='remove'&&r.song.id===cur))show(null);
+  if(cmd==='load'){$('list').replaceChildren();$('hist').replaceChildren()}
+  if(cmd==='search')$('list').replaceChildren(...(r.song?[item(r.song)]:[]));
+  if(cmd==='prefix'){$('list').replaceChildren(...r.matches.map(item));$('msg').textContent=r.matches.length?`${r.matches.length} matches in ${r.us[2].toFixed(1)} µs (Hash + BST)`:'No title starts with that. Capital letters matter.'}
+  else if(r.us.some(x=>x)){$('what').textContent='Speed of last action: '+cmd;bars($('time'),r.us,'µs')}
+ }catch(e){$('msg').textContent='Server is not running. Start playlist_gui and reload.'}
+}
+go('stats');
+</script></html>

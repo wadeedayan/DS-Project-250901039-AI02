@@ -234,3 +234,11 @@ Graphs: `report/plots/` (open `index.html`).
   operating system for the memory numbers:
   `g++ -O2 -std=c++11 -DNO_MEMTRACK -Isrc benchmarks/run_benchmarks.cpp -o run_benchmarks.exe -lpsapi`
 * **`make_plots.exe` says it cannot read the CSV files:** run `run_benchmarks.exe` first (it creates them).
+
+## Desktop GUI (Windows)
+
+Run `run_gui.bat`, or:
+
+```
+g++ -O2 -std=c++11 -static -Isrc gui/desktop.cpp -o playlist_app.exe -lgdi32
+```

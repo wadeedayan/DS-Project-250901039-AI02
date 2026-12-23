@@ -274,7 +274,8 @@ void doStress() {
     vector<int> ids = liveIds;
     vector<string> titles = liveTitles;
     vector<Op> ops;
-    int newId = 5000000;
+    int newId = 5000000;   // must stay above every ID that already exists
+    for (size_t i = 0; i < ids.size(); i++) if (ids[i] >= newId) newId = ids[i] + 1;
     for (int k = 0; k < total; k++) {
         Op op;
         op.id = 0; op.seed = 0;
@@ -297,7 +298,7 @@ void doStress() {
                 ids[pos] = ids.back(); ids.pop_back();
                 titles[pos] = titles.back(); titles.pop_back();
             } else {
-                op.id = 9000000 + (int)(rng() % 1000);    // an ID that does not exist
+                op.id = -1 - (int)(rng() % 1000);         // negative IDs never exist
             }
         } else if (r < 600) { op.type = ST_NEXT; }        // 20% next
         else if (r < 700) { op.type = ST_PREV; }          // 10% previous
